@@ -2,7 +2,7 @@
 
 A staff workspace for Moodle user records, transcripts, accounting records, private documents, company rosters, restricted instructors, and personalized Welcome Emails.
 
-Component: `local_studentcrm` · Release: **0.13.0-beta4** · Target: **Moodle 5.3 / PHP 8.3 or later** · License: **GNU GPL v3 or later**.
+Component: `local_usercrm` · Release: **0.13.0-beta5** · Target: **Moodle 5.3 / PHP 8.3 or later** · License: **GNU GPL v3 or later**.
 
 This is a beta submission candidate. Independent fresh-install, database-matrix, privacy acceptance, and Moodle Marketplace CI validation remain release gates; it is not represented as Marketplace approved or stable.
 
@@ -19,17 +19,17 @@ This is a beta submission candidate. Independent fresh-install, database-matrix,
 ## Installation
 
 1. Back up Moodle code and database. Test this beta on a separate Moodle installation.
-2. Upload `local_usercrm-0.13.0-beta4.zip` using **Site Administration > Plugins > Install Plugins**, or extract `studentcrm/` to Moodle's `local/` directory (`public/local/` on the public-directory layout).
+2. Upload `local_usercrm-0.13.0-beta5.zip` using **Site Administration > Plugins > Install Plugins**, or extract `usercrm/` to Moodle's `local/` directory (`public/local/` on the public-directory layout).
 3. Complete Moodle's plugin installation. The CRM menu link appears automatically for authorized staff; no custom-menu edit is required.
 4. Open **Site Administration > Plugins > Local Plugins > User CRM Settings**. Set the Welcome Email sender address/name and configure Moodle outgoing mail to authorize the sender.
 5. Configure Moodle cron for queued emails and profile reconciliation. Use the CRM's preview before applying account/enrollment changes.
 
-Core directory, reports, manual accounting and document features use Moodle data. No hosted CRM subscription or external API key is required for these features. No user records, saved templates, payment transactions, credentials or site configuration are bundled.
+This renamed component must not be installed over an earlier CRM component without migration. Core directory, reports, manual accounting and document features use Moodle data. No hosted CRM subscription or external API key is required for these features. No user records, saved templates, payment transactions, credentials or site configuration are bundled.
 
 ## Optional plugins and setup
 
 - **CRM Client Enrollment (`enrol_companycrm`)**: separate companion archive required for company enrollment. Install after the CRM, enable it in enrollment plugins, then enable Client Enrollment in CRM settings. No Cohort Sync instances are created by this workflow.
-- **CRM Document Upload (`profilefield_studentcrmdoc`)**: separate companion archive required to embed the three upload slots in native profile editing. Configure credential requirements deliberately. The core CRM supporting-document uploader is separate.
+- **CRM Document Upload (`profilefield_usercrmdoc`)**: separate companion archive required to embed the three upload slots in native profile editing. Configure credential requirements deliberately. The core CRM supporting-document uploader is separate.
 - **Authentications (`local_signupguard`)**: Account Maintenance opens its review page when installed. Otherwise the link opens https://marketplace.moodle.com/plugins/local_signupguard . Installation does not install or purchase Authentications.
 - **Accountations (`local_accountlations`)**: optional company billable-contact linkage when its supported company API is present. This linkage creates/reuses a contact; it does not post charges automatically.
 - **Shopping Cart (`enrol_cart`)**, **BTW Training**, and **FMCSA TPR**: optional integrations are detected. Their data must exist before corresponding report sections are available. Instructor course mappings can instead be chosen in CRM Program Settings.
@@ -54,7 +54,7 @@ CRM records and supporting/credential documents contain personal data. A Moodle 
 
 The source includes regression coverage and CLI verification tools guarded by CLI execution. The Marketplace submission kit supplies checksums, six privacy-safe screenshots, the icon, listing text and a readiness report. `RELEASE-READINESS.txt` distinguishes performed checks from outstanding independent acceptance checks. Do not advertise untested Moodle versions.
 
-Support provider: Customations (United States), info@customations.net. Use the public issue tracker below for bug reports and feature requests. Never post user records or credentials in public issues.
+Support provider: Customations (United States), info@customations.net. The public repository and issue tracker are listed below. Never post user records or credentials in public issues.
 
 ## Trial and purchase
 
@@ -65,10 +65,4 @@ The trial timestamp is stored once and is not reset by upgrades. Activation veri
 Source and documentation: https://github.com/jasonrgrammes/moodle-local_usercrm
 Issues: https://github.com/jasonrgrammes/moodle-local_usercrm/issues
 
-The download is named local_usercrm; the internal component remains local_studentcrm to preserve upgrade compatibility.
-
-## Distribution files
-
-Install `local_usercrm-0.13.0-beta4.zip` through Moodle. It includes the complete PHP/JavaScript/CSS source under `studentcrm/`, tests, license and bundled product icon; extract it for code review. The internal component is preserved for upgrades. This repository initially publishes complete source distributions as ZIP archives.
-
-Optional companion downloads are separate installation packages: `enrol_companycrm-0.1.0.zip` and `profilefield_studentcrmdoc-1.0.4.zip`. Install only after reviewing their setup instructions and testing on a separate Moodle instance. They are not part of the main CRM installation archive.
+The download, installation folder, namespace, language component, capabilities and tables use local_usercrm. This is a new component; an existing older CRM installation requires a separately tested migration, not a normal plugin upgrade. See MIGRATION.md.
