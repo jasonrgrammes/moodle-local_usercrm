@@ -54,7 +54,7 @@ CRM records and supporting/credential documents contain personal data. A Moodle 
 
 The source includes regression coverage and CLI verification tools guarded by CLI execution. The Marketplace submission kit supplies checksums, six privacy-safe screenshots, the icon, listing text and a readiness report. `RELEASE-READINESS.txt` distinguishes performed checks from outstanding independent acceptance checks. Do not advertise untested Moodle versions.
 
-Support provider: Customations (United States), info@customations.net. The repository URLs below are the planned publication locations and must be verified before final Marketplace submission. Never post user records or credentials in public issues.
+Support provider: Customations (United States), info@customations.net. Use the public issue tracker below for bug reports and feature requests. Never post user records or credentials in public issues.
 
 ## Trial and purchase
 
@@ -62,7 +62,13 @@ New installations and upgrades to this commercial edition receive a 30-day CRM w
 
 The trial timestamp is stored once and is not reset by upgrades. Activation verifies an offline signature and the exact Moodle site URL; no remote licensing API or CRM data transmission occurs. After purchase, email info@customations.net with the Marketplace order reference and Moodle URL for publisher-verified activation. No automated activation fulfillment or card collection is included. The publisher's signing key is not distributed. These commercial terms do not remove GPL rights.
 
-Source and documentation: https://github.com/jasonrgrammes/moodle-local_studentcrm
-Issues: https://github.com/jasonrgrammes/moodle-local_studentcrm/issues
+Source and documentation: https://github.com/jasonrgrammes/moodle-local_usercrm
+Issues: https://github.com/jasonrgrammes/moodle-local_usercrm/issues
 
 The download is named local_usercrm; the internal component remains local_studentcrm to preserve upgrade compatibility.
+
+## Distribution files
+
+Install `local_usercrm-0.13.0-beta4.zip` through Moodle. It includes the complete PHP/JavaScript/CSS source under `studentcrm/`, tests, license and bundled product icon; extract it for code review. The internal component is preserved for upgrades. This repository initially publishes complete source distributions as ZIP archives.
+
+Optional companion downloads are separate installation packages: `enrol_companycrm-0.1.0.zip` and `profilefield_studentcrmdoc-1.0.4.zip`. Install only after reviewing their setup instructions and testing on a separate Moodle instance. They are not part of the main CRM installation archive.
